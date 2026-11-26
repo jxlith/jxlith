@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Julie Huynh</title>
+  <style>
+    :root {
+      --base-size: 11px;
+      --page-bg: #ffffff;
+      --ink: #2e2e2e;
+      --muted: #78746a;
+      --rule: #dcd9d2;
+      --accent: #a23c25;
+      --chip: #eceae5;
+      --chip-veil: rgba(229, 229, 229, 0.65);
+      --inset: 32px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page-bg: #191919;
+        --ink: #c5c5c5;
+        --muted: #848484;
+        --rule: #383838;
+        --chip: #2a2a2a;
+        --chip-veil: rgba(48, 48, 48, 0.65);
+        --accent: #d96a4a;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      color-scheme: light dark;
+      background: var(--page-bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-feature-settings: "kern" 1, "liga" 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--chip);
+      color: var(--ink);
+    }
+
+    /* Layout Container */
+    .wrap {
+      padding: var(--inset);
+      padding-bottom: calc(var(--inset) + 64px);
+    }
+
+    .main {
+      width: 50%;
+    }
+
+    @media (min-width: 761px) {
+      .main:has(.page.active.works-table) {
+        width: 60%;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --base-size: 10px;
+        --inset: 24px;
+      }
+      .main {
+        width: auto;
+      }
+    }
+
+    /* Route Views */
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fade-in 240ms var(--ease) both;
+    }
+
+    /* About View */
+    .bodycopy {
+      margin: 0 0 1.25em;
+      font-size: 1.5rem;
+      line-height: 1.27;
+      letter-spacing: -0.005em;
+    }
+
+    .bodycopy:last-child {
+      margin-bottom: 0;
+    }
+
+    .bodycopy .name {
+      font-weight: 500;
+    }
+
+    .bodycopy a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.14em;
+      transition: text-decoration-color 260ms var(--ease), color 260ms var(--ease);
+    }
+
+    .bodycopy a:hover {
+      text-decoration-color: transparent;
+    }
+
+    /* Works Grid Table */
+    .page.active.works-table {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+      column-gap: 0;
+    }
+
+    .work-group,
+    .works-list,
+    .works-list li {
+      display: contents;
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .group-label {
+      grid-column: 1 / -1;
+      margin: 2.6rem 0 0.55rem;
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.27;
+      letter-spacing: -0.005em;
+    }
+
+    .work-group:first-child .group-label {
+      margin-top: 0;
+    }
+
+    .works-list li > * {
+      border-top: 1px solid var(--rule);
+      padding: 0.32em 0;
+      font-size: 1.5rem;
+      line-height: 1.27;
+    }
+
+    .works-list li:last-child > * {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .works-list .title,
+    .works-list .pub {
+      padding-right: 1.5em;
+    }
+
+    .works-list .pub {
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .works-list .date {
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .works-list a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.14em;
+      transition: text-decoration-color 260ms var(--ease);
+    }
+
+    .works-list a:hover {
+      text-decoration-color: transparent;
+    }
+
+    /* Floating Bottom-Left Dock */
+    .dock {
+      position: fixed;
+      inset: 0;
+      height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 var(--inset) var(--inset);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 1.5rem;
+      pointer-events: auto;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48em;
+      padding: 0.32em 0.62em;
+      border-radius: 6px;
+      background: var(--chip-veil);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.2;
+      transition: background-color 220ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .site-nav a:hover {
+      background: var(--chip);
+    }
+
+    .site-nav a:active {
+      transform: scale(0.98);
+    }
+
+    /* Route Indicator Dot */
+    .site-nav a[data-route]::before {
+      content: "";
+      display: inline-block;
+      width: 0.48em;
+      height: 0.48em;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background-color 200ms var(--ease);
+    }
+
+    .site-nav a.current::before {
+      background: currentColor;
+    }
+
+    /* External Link Arrow & Icons */
+    .site-nav svg {
+      width: 0.85em;
+      height: 0.85em;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="main">
+      <!-- ABOUT VIEW -->
+      <section class="page active" data-page="about" aria-label="About">
+        <p class="bodycopy">
+          <span class="name"><b>JULIE HUYNH</b></span> is a writer and journalist based in Brooklyn, NY. She is currently the Audio and Podcast intern at <i>MS NOW</i>. After graduating magna cum laude with a B.A. in English from Boston College, she is pursuing her master’s at the Craig Newmark School of Journalism at CUNY.
+
+        </p>
+        <p class="bodycopy">
+          Her work explores the intersection of politics, culture and sports. She has been published in <i>The Nation, MS NOW, The Progressive</i> and elsewhere. Her personal essays can be found on her Substack <a href="https://maysecond.substack.com/"target="_blank" rel="noopener" ><i>may second</i></a>.
+        </p>
+      </section>
+
+      <!-- WORKS VIEW -->
+      <section class="page works-table" data-page="works" aria-label="Selected Works">
+
+<div class="work-group">
+          <h2 class="group-label">metro/local</h2>
+          <ul class="works-list">
+            <li>
+              <span class="title"><a href="https://www.nycitynewsservice.com/2026/11/09/advocates-continue-to-push-gov-hochul-on-sweatshops-care-worker-conditions/" target="_blank" rel="noopener">Advocates Continue to Push Gov. Hochul on Sweatshops, Care Worker Conditions</a></span>
+              <span class="pub">NY City News Service</span>
+              <span class="date">11.09.26</span>
+            </li>
+          </ul>
+        </div>       
+
+<div class="work-group">
+          <h2 class="group-label">higher education</h2>
+          <ul class="works-list">
+            <li>
+                <span class="title"><a href="https://progressive.org/public-schools-advocate/college-students-left-behind-as-universities-cut-programs-huynh-20260505/" target="_blank" rel="noopener">College Students Left Behind As Universities Cut Programs</a></span>
+              <span class="pub">The Progressive</span>
+              <span class="date">05.05.26</span>
+            </li>
+            <li>
+                <span class="title"><a href="https://web.archive.org/web/20251028165138/https://bcgavel.com/2025/10/28/students-for-sexual-health-boston-college/" target="_blank" rel="noopener">Students for Sexual Health Are Here To Stay</a></span>
+              <span class="pub">The Gavel</span>
+              <span class="date">10.28.25</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://www.thenation.com/article/society/college-partnerships-artificial-intelligence-tools-boston-university/" target="_blank" rel="noopener">What Happens When Universities Offer a “Critical Embrace” of AI?</a></span>
+              <span class="pub">The Nation</span>
+              <span class="date">10.06.25</span>
+            </li>
+            <li>
+                <span class="title"><a href="https://web.archive.org/web/20260506170208/https://bcgavel.com/2025/09/05/bc-office-of-sustainability-pauses-hiring/" target="_blank" rel="noopener">BC Office of Sustainability Pauses Hiring, Raises Concerns About Environmental Commitments</a></span>
+              <span class="pub">The Gavel</span>
+              <span class="date">09.05.25</span>
+              <li>
+              <span class="title"><a href="https://progressive.org/latest/after-boston-university-pauses-phd-applications-in-social-sciences-and-humanities-students-voice-concerns-huynh-20241217/" target="_blank" rel="noopener">After Boston University Pauses Ph.D. Applications in Social Sciences and Humanities, Students Voice Concerns for the Future</a></span>
+              <span class="pub">The Progressive</span>
+              <span class="date">10.17.24</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://web.archive.org/web/20260126172558/https://www.bcgavel.com/2023/10/11/the-struggle-of-unionization-at-a-jesuit-institution/" target="_blank" rel="noopener">The Struggle of Unionization at a Jesuit Institution</a></span>
+              <span class="pub">The Gavel</span>
+              <span class="date">10.11.23</span>
+            </li>
+          </ul>
+        </div>
+
+<div class="work-group">
+          <h2 class="group-label">sports & culture</h2>
+          <ul class="works-list">
+            <li>
+              <span class="title"><a href="https://maysecond.substack.com/p/i-call-her-modern-day-socrates-docs" target="_blank" rel="noopener">“I call her modern day Socrates”: Inside Ivy Wolk’s Book Launch</a></span>
+              <span class="pub">may second</span>
+              <span class="date">09.28.26</span>
+            </li>
+            <li>
+            <span class="title"><a href="https://www.ms.now/opinion/msnbc-opinion/trump-nil-executive-order-college-sports-ncaa-rcna220964" target="_blank" rel="noopener">What Trump actually means when he proclaims he is ‘saving college sports’</a></span>
+              <span class="pub">MS NOW</span>
+              <span class="date">07.25.25</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://www.ms.now/opinion/msnbc-opinion/love-island-season-7-cierra-ortega-apology-ice-rcna218746" target="_blank" rel="noopener">‘Love Island’ Season 7 proves we can never escape from our political reality</a></span>
+              <span class="pub">MS NOW</span>
+              <span class="date">07.14.25</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://web.archive.org/web/20260719145705/https://screenshot-media.com/culture/sport/hockey-thirst-trap-gen-z-girls-tiktok/" target="_blank" rel="noopener">Hockey fan edits are taking over TikTok, and it’s all thanks to Gen Z</a></span>
+              <span class="pub">Screenshot Media (defunct)</span>
+              <span class="date">04.25.25</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://progressive.org/latest/nfl-falls-short-in-leveling-the-hiring-playing-field-huynh-20241031/" target="_blank" rel="noopener">NFL Falls Short in Leveling the Hiring Playing Field</a></span>
+              <span class="pub">The Progressive</span>
+              <span class="date">10.31.24</span>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+
+<!-- AUDIO VIEW (must be INSIDE <main class="main"> and have class="page works-table") -->
+      <section class="page works-table" data-page="audio" aria-label="Audio">
+        <div class="work-group">
+          <h2 class="group-label">MS NOW</h2>
+          <ul class="works-list">
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/0QprBLjHBKezfOUY73h4sk?si=5817bed11dbb41c6" target="_blank" rel="noopener">More "Bad Behavior" From Trump Admin</a></span>
+              <span class="pub">Main Justice</span>
+              <span class="date">11.25.26</span>
+            </li>
+             <li>
+              <span class="title"><a href="https://open.spotify.com/episode/52TBUpo2kXKqLmfSLh6WSj?si=8fde3b0402224f0c" target="_blank" rel="noopener">Eric Holder: The American People Won't Give In</a></span>
+              <span class="pub">The Best People</span>
+              <span class="date">11.23.26</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/2NVDHMFV1vfNxszGGWVEsm?si=499cdf65293a4922" target="_blank" rel="noopener">Death Threats Over a Golf Course</a></span>
+              <span class="pub">Main Justice</span>
+              <span class="date">11.21.26</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/3McVJ0nXUU1c8PVjg23pef?si=fafc25912a7a4f7d" target="_blank" rel="noopener">Aaron Sorkin Thinks You Can Handle the Truth</a></span>
+              <span class="pub">The Best People</span>
+              <span class="date">11.12.26</span>
+              <li>
+              <span class="title"><a href="https://open.spotify.com/episode/0FqsPbHypH0oz9kk0TirsN?si=0266xATlSQm5IkfFxdS3cA" target="_blank" rel="noopener">Trump and DOJ Humiliated in Stunning Ruling</a></span>
+              <span class="pub">Main Justice</span>
+              <span class="date">10.28.26</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/5gIpzU24lW3cRKsdRGJ2SF?si=7250d07628824f0d" target="_blank" rel="noopener">Non-Voters, Billionaires, and Milennial Mayors</a></span>
+              <span class="pub">Clock It</span>
+              <span class="date">10.22.26</span>
+            </li>
+           <li>
+              <span class="title"><a href="https://open.spotify.com/episode/1zjPGyEqLuRPXYCRsWhFun?si=1be9b6837f1a420e" target="_blank" rel="noopener">Judge Esther Salas: This Country Has Given Us Too Much for Us to Abandon It</a></span>
+              <span class="pub">The Best People</span>
+              <span class="date">10.05.26</span>
+            </li>
+          </ul>
+        </div>
+
+<div class="work-group">
+          <h2 class="group-label">etc</h2>
+          <ul class="works-list">
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/13bgnzdKYKYVy8rDSW3mdJ?si=7687181669f84f84" target="_blank" rel="noopener">They Want To Be Us Soooo Bad</a></span>
+              <span class="pub">Minor Inconveniences </span>
+              <span class="date">02.06.23</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/4nLXZHaqwZRvc7FL7rPrIq?si=9d4fb3ba467a4443" target="_blank" rel="noopener">Our Languages - A Gift to White People</a></span>
+              <span class="pub">Minor Inconveniences </span>
+              <span class="date">11.10.22</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/3i93zgKAmqptNKSixWZwsk?si=b7ae85394a9d4721" target="_blank" rel="noopener">Double Majoring in Education</a></span>
+              <span class="pub">Minor Inconveniences </span>
+              <span class="date">10.31.22</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/3H1zptXN3CXJl4WFo1ehEt?si=3b9ea4d890e64c8a" target="_blank" rel="noopener">Psycho Killer, qu'est-ce que c'est?</a></span>
+              <span class="pub">The Cow Goes Moo</span>
+              <span class="date">10.22.22</span>
+            </li>
+            <li>
+              <span class="title"><a href="https://open.spotify.com/episode/5VH1JtFIsNILjrcg1SaViA?si=731aa580fba74c91" target="_blank" rel="noopener">All Praise Our White Saviors</a></span>
+              <span class="pub">Minor Inconveniences</span>
+              <span class="date">10.17.22</span>
+            </li>
+          </ul>
+
+
+      </section>
+    </main>
+
+  <!-- FLOATING NAVIGATION DOCK -->
+  <div class="dock">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#about" data-route="about" class="current">about</a>
+      <a href="#works" data-route="works">writing</a>
+      <a href="#audio" data-route="audio">audio</a>
+      <a href="mailto:jxlith@gmail.com">
+        <span>email</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.5 8.5L8.5 3.5M8.5 3.5H4M8.5 3.5V8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/julie-thuynh/" target="_blank" rel="noopener">
+        <span>linkedin</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.5 8.5L8.5 3.5M8.5 3.5H4M8.5 3.5V8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const pages = document.querySelectorAll('[data-page]');
+      const navLinks = document.querySelectorAll('.site-nav a[data-route]');
+
+      function renderRoute() {
+        const hash = window.location.hash.replace('#', '');
+        const activeRoute = (hash === 'works' || hash === 'audio') ? hash : 'about';
+
+        pages.forEach((section) => {
+          section.classList.toggle('active', section.dataset.page === activeRoute);
+        });
+
+        navLinks.forEach((link) => {
+          const isCurrent = link.dataset.route === activeRoute;
+          link.classList.toggle('current', isCurrent);
+          if (isCurrent) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      window.addEventListener('hashchange', renderRoute);
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
